@@ -1,5 +1,5 @@
 // TAD service worker — cache-first for the app shell, network for API calls.
-const CACHE = 'tad-v1';
+const CACHE = 'tad-v2';
 const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
