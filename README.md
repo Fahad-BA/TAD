@@ -92,7 +92,7 @@ The interface defaults to **English (LTR)** with a one-tap switch to **Arabic (R
 TAD/
 ├── .env.example            # Environment variable template
 ├── index.html              # App entry, PWA metadata, SW registration
-├── vite.config.js          # Preview host allowlist
+├── vite.config.js          # Preview host allowlist + /api/profile RapidAPI proxy
 ├── package.json
 ├── public/
 │   ├── manifest.webmanifest
@@ -130,9 +130,9 @@ cp .env.example .env
 Open `.env` and fill in:
 
 ```dotenv
-VITE_RAPIDAPI_KEY=your_rapidapi_key
-VITE_RAPIDAPI_HOST=tiktok-scraper7.p.rapidapi.com
-VITE_RAPIDAPI_ENDPOINT=https://tiktok-scraper7.p.rapidapi.com/user/search?cursor=0&follower_count=0&profile_type=0&other_pref=0
+RAPIDAPI_KEY=your_rapidapi_key
+RAPIDAPI_HOST=tiktok-scraper7.p.rapidapi.com
+RAPIDAPI_ENDPOINT=https://tiktok-scraper7.p.rapidapi.com/user/search?cursor=0&follower_count=0&profile_type=0&other_pref=0
 ```
 
 The app appends `keywords=<username>` and `count=1` automatically for `/search` endpoints, then enriches with `/user/info?user_id=`.
@@ -149,15 +149,15 @@ npm run preview   # serve the production build
 
 | Variable | Required | Description |
 | --- | :---: | --- |
-| `VITE_RAPIDAPI_KEY` | Yes | RapidAPI key sent as `X-RapidAPI-Key`. |
-| `VITE_RAPIDAPI_HOST` | Yes | RapidAPI host sent as `X-RapidAPI-Host`. |
-| `VITE_RAPIDAPI_ENDPOINT` | Yes | Full endpoint URL. Search endpoints are recommended (they return region). |
+| `RAPIDAPI_KEY` | Yes | RapidAPI key sent as `X-RapidAPI-Key`. |
+| `RAPIDAPI_HOST` | Yes | RapidAPI host sent as `X-RapidAPI-Host`. |
+| `RAPIDAPI_ENDPOINT` | Yes | Full endpoint URL. Search endpoints are recommended (they return region). |
 
-Unprefixed aliases (`RAPIDAPI_*`) are kept in `.env.example` for future server-side adapters; Vite only exposes `VITE_` variables to the browser.
+These are read server-side only by the `/api/profile` proxy in `vite.config.js` (per request, so rotating the key only needs editing `.env`). Keep `.env` at `chmod 600`.
 
 ### Security note
 
-This is a browser-based SPA — any `VITE_` value in a production build (including the API key) is inspectable in the browser. For private-key deployments, put the RapidAPI request behind a server-side proxy. Never commit `.env`.
+RapidAPI calls go through the server-side `/api/profile` proxy; the key is never bundled into the browser build. Never prefix it with `VITE_` and never commit `.env`.
 
 ## Deployment
 
@@ -172,8 +172,8 @@ For the PWA to install correctly, serve over **HTTPS** with `manifest.webmanifes
 ## Troubleshooting
 
 ### RapidAPI returns 401/403
-- Verify `VITE_RAPIDAPI_KEY` is active and subscribed to the same API as the host.
-- Restart the dev server after editing `.env` (Vite reads it at startup).
+- Verify `RAPIDAPI_KEY` in `.env` is active and subscribed to the same API as the host.
+- The proxy re-reads `.env` per request, so no restart is needed after rotating the key.
 
 ### Stats look stale or wrong
 - Stale numbers usually mean the search response was used without enrichment. The two-step flow (`/user/search` → `/user/info?user_id=`) exists for this reason — make sure the configured endpoint path contains `/search` so the app can detect it.

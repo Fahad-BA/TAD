@@ -1,5 +1,5 @@
 // TAD service worker — cache-first for the app shell, network for API calls.
-const CACHE = 'tad-v2';
+const CACHE = 'tad-v3';
 const ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   // Never cache API lookups (RapidAPI / TikWM) — always live data.
-  if (url.pathname.includes('/user/') || url.hostname.includes('rapidapi') || url.hostname.includes('tikwm')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.includes('/user/') || url.hostname.includes('rapidapi') || url.hostname.includes('tikwm')) return;
   // App shell: cache-first with background refresh.
   if (event.request.method === 'GET' && (url.origin === self.location.origin)) {
     event.respondWith(
