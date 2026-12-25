@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<title>Install app — TAD</title>
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  :root{
+    --bg:#090a0d; --surface:#171a21; --text:#e8eaed; --muted:#9aa0a6;
+    --border:#272b34; --frame:#3a3f4a; --screen:#101218; --chip:#1d2027;
+    --accent:#00c9d6; --hl:#e5484d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 48px}
+  .back{display:inline-block;color:var(--accent);text-decoration:none;font-size:14px;font-weight:600;margin-bottom:14px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  header img{width:52px;height:52px;border-radius:13px}
+  h1{font-size:24px;margin:0}
+  .intro{color:var(--muted);margin:4px 0 30px;font-size:15.5px}
+  h2{font-size:18px;margin:30px 0 4px}
+  h2 .os{color:var(--muted);font-weight:500;font-size:14px}
+  .row{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .step{flex:0 0 auto;width:158px;scroll-snap-align:start}
+  .frame{border:2.5px solid var(--frame);border-radius:26px;aspect-ratio:9/18.2;overflow:hidden;
+    background:var(--screen);display:flex;flex-direction:column;position:relative}
+  .notch{width:52px;height:6px;border-radius:3px;background:var(--frame);margin:7px auto 4px;flex:0 0 auto}
+  .status{display:flex;justify-content:space-between;padding:0 13px;font-size:8px;color:var(--muted);flex:0 0 auto}
+  .page{flex:1;padding:12px 11px;display:flex;flex-direction:column;gap:7px}
+  .apphead{display:flex;align-items:center;gap:7px}
+  .apphead img{width:26px;height:26px;border-radius:7px}
+  .apphead .nm{font-size:10.5px;font-weight:700}
+  .bar{height:8px;border-radius:4px;background:var(--chip)}
+  .bar.w60{width:60%}.bar.w80{width:80%}.bar.w45{width:45%}
+  .bar.accent{background:var(--accent);opacity:.85;height:16px;border-radius:8px;width:70%;margin-top:3px}
+  .toolbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:7px 9px;border-top:1px solid var(--border)}
+  .toolbar .url{flex:1;background:var(--chip);border-radius:7px;font-size:8px;color:var(--muted);
+    padding:4px 7px;white-space:nowrap;overflow:hidden}
+  .ic{width:17px;height:17px;flex:0 0 auto;color:var(--muted);display:grid;place-items:center;border-radius:5px}
+  .ic svg{width:15px;height:15px}
+  .topbar{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 9px;border-bottom:1px solid var(--border)}
+  .topbar .url{flex:1;background:var(--chip);border-radius:9px;font-size:8px;color:var(--muted);
+    padding:4px 8px;white-space:nowrap;overflow:hidden}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);
+    border-radius:15px 15px 0 0;padding:9px 9px 11px;box-shadow:0 -6px 18px rgba(0,0,0,.35)}
+  .srow{display:flex;align-items:center;gap:7px;padding:6px 7px;font-size:9.5px;border-radius:7px;color:var(--text)}
+  .srow .ic{color:var(--muted)}
+  .srow.dim{color:var(--muted)}
+  .srow .ar{margin-inline-start:auto;font-size:8.5px}
+  .hl{outline:2.5px solid var(--hl);outline-offset:1.5px;border-radius:7px}
+  .addhead{display:flex;align-items:center;gap:8px;padding:2px 4px 8px}
+  .addhead img{width:30px;height:30px;border-radius:8px}
+  .addhead .nm{font-size:10.5px;font-weight:700;line-height:1.3}
+  .addhead .url2{font-size:8px;color:var(--muted)}
+  .addbtn{margin-inline-start:auto;color:#6ab0ff;font-weight:700;font-size:11px;padding:3px 7px}
+  .homeprev{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+  .homeprev img{width:44px;height:44px;border-radius:11px}
+  .homeprev span{font-size:9.5px}
+  .menu{position:absolute;top:34px;inset-inline-end:7px;width:108px;background:var(--surface);
+    border:1px solid var(--border);border-radius:10px;padding:5px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+  .menu .srow{font-size:9px;padding:5px 6px}
+  .dialog{margin:auto 12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:13px 12px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+  .dialog .apphead{margin-bottom:7px}
+  .dialog p{margin:0 0 10px;font-size:9.5px;color:var(--muted)}
+  .dbtns{display:flex;gap:7px;justify-content:flex-end}
+  .dbtn{font-size:9.5px;padding:4px 9px;border-radius:6px;color:var(--muted)}
+  .dbtn.go{color:var(--accent);font-weight:700}
+  .cap{margin:9px 0 0;font-size:13px;color:var(--text);display:flex;gap:7px;align-items:flex-start}
+  .cap b{flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:var(--accent);color:#04222a;
+    font-size:11.5px;display:grid;place-items:center;margin-top:1px}
+  footer{margin-top:36px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← Back to TAD</a>
+  <header>
+    <img src="/icons/icon-192.png" alt="">
+    <h1>Install app</h1>
+  </header>
+  <p class="intro">Add TAD to your home screen. It opens full-screen, like a native app — no app store needed.</p>
+
+  <h2>iPhone <span class="os">— Safari</span></h2>
+  <div class="row">
+    <div class="step">
+      <div class="frame">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>•••</span></div>
+        <div class="page">
+          <div class="apphead"><img src="/icons/icon-192.png" alt=""><span class="nm">TAD</span></div>
+          <div class="bar w80"></div><div class="bar w60"></div><div class="bar w45"></div>
+          <div class="bar accent"></div>
+        </div>
+        <div class="toolbar"><span class="url">tad.fahadmakes.com</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>
+        </div>
+      </div>
+      <p class="cap"><b>1</b> Open this site in Safari</p>
+    </div>
+
+    <div class="step">
+      <div class="frame">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>•••</span></div>
+        <div class="page">
+          <div class="apphead"><img src="/icons/icon-192.png" alt=""><span class="nm">TAD</span></div>
+          <div class="bar w80"></div><div class="bar w60"></div><div class="bar w45"></div>
+          <div class="bar accent"></div>
+        </div>
+        <div class="toolbar"><span class="url">tad.fahadmakes.com</span>
+          <span class="ic hl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg></span>
+        </div>
+      </div>
+      <p class="cap"><b>2</b> Tap the Share button</p>
+    </div>
+
+    <div class="step">
+      <div class="frame">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>•••</span></div>
+        <div class="page">
+          <div class="apphead"><img src="/icons/icon-192.png" alt=""><span class="nm">TAD</span></div>
+          <div class="bar w80"></div><div class="bar w60"></div>
+        </div>
+        <div class="sheet">
+          <div class="srow dim"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.5 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></span>Add to Favourites</div>
+          <div class="srow hl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span>Add to Home Screen<span class="ar">إضافة إلى الشاشة الرئيسية</span></div>
+          <div class="srow dim"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>Find on Page</div>
+        </div>
+      </div>
+      <p class="cap"><b>3</b> Tap “Add to Home Screen”</p>
+    </div>
+
+    <div class="step">
+      <div class="frame">
+        <div class="notch"></div>
+        <div class="status"><span>9:41</span><span>•••</span></div>
+        <div class="sheet" style="position:static;flex:0 0 auto;box-shadow:none;border-top:0">
+          <div class="addhead">
+            <img src="/icons/icon-192.png" alt="">
+            <div><div class="nm">TAD</div><div class="url2">tad.fahadmakes.com</div></div>
+            <span class="addbtn hl">Add</span>
+          </div>
+        </div>
+        <div class="homeprev"><img src="/icons/icon-192.png" alt=""><span>TAD</span></div>
+      </div>
+      <p class="cap"><b>4</b> Tap “Add” — TAD lands on your home screen</p>
+    </div>
+  </div>
+
+  <h2>Android <span class="os">— Chrome</span></h2>
+  <div class="row">
+    <div class="step">
+      <div class="frame">
+        <div class="status" style="padding-top:8px"><span>9:41</span><span>•••</span></div>
+        <div class="topbar"><span class="url">tad.fahadmakes.com</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>
+        </div>
+        <div class="page">
+          <div class="apphead"><img src="/icons/icon-192.png" alt=""><span class="nm">TAD</span></div>
+          <div class="bar w80"></div><div class="bar w60"></div><div class="bar w45"></div>
+          <div class="bar accent"></div>
+        </div>
+      </div>
+      <p class="cap"><b>1</b> Open this site in Chrome</p>
+    </div>
+
+    <div class="step">
+      <div class="frame">
+        <div class="status" style="padding-top:8px"><span>9:41</span><span>•••</span></div>
+        <div class="topbar"><span class="url">tad.fahadmakes.com</span>
+          <span class="ic hl"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>
+        </div>
+        <div class="page">
+          <div class="apphead"><img src="/icons/icon-192.png" alt=""><span class="nm">TAD</span></div>
+          <div class="bar w80"></div><div class="bar w60"></div><div class="bar w45"></div>
+          <div class="bar accent"></div>
+        </div>
+      </div>
+      <p class="cap"><b>2</b> Tap the ⋮ menu, top right</p>
+    </div>
+
+    <div class="step">
+      <div class="frame">
+        <div class="status" style="padding-top:8px"><span>9:41</span><span>•••</span></div>
+        <div class="topbar"><span class="url">tad.fahadmakes.com</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>
+        </div>
+        <div class="page">
+          <div class="apphead"><img src="/icons/icon-192.png" alt=""><span class="nm">TAD</span></div>
+          <div class="bar w80"></div><div class="bar w60"></div>
+        </div>
+        <div class="menu">
+          <div class="srow dim">New tab</div>
+          <div class="srow hl"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span>Install app<span class="ar">تثبيت التطبيق</span></div>
+          <div class="srow dim">Settings</div>
+        </div>
+      </div>
+      <p class="cap"><b>3</b> Tap “Install app”</p>
+    </div>
+
+    <div class="step">
+      <div class="frame">
+        <div class="status" style="padding-top:8px"><span>9:41</span><span>•••</span></div>
+        <div class="topbar"><span class="url">tad.fahadmakes.com</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></span>
+        </div>
+        <div class="dialog">
+          <div class="apphead"><img src="/icons/icon-192.png" alt=""><span class="nm">TAD</span></div>
+          <p>Install this app on your home screen?</p>
+          <div class="dbtns"><span class="dbtn">Cancel</span><span class="dbtn go hl">Install</span></div>
+        </div>
+        <div style="flex:1"></div>
+      </div>
+      <p class="cap"><b>4</b> Tap “Install” to confirm</p>
+    </div>
+  </div>
+
+  <footer>After installing, open TAD from its home-screen icon — it runs full-screen, without browser bars.</footer>
+</div>
+</body>
+</html>
